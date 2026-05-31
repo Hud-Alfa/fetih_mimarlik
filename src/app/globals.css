@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Fetih Mimarlık — Premium mimari palet.
+  Sıcak nötr "bone/ivory" zemin, "ink" metin, "terracotta" + "brass" vurgu.
+*/
+:root {
+  --radius: 0.625rem;
+
+  --background: #f5f2ea;
+  --foreground: #1a1714;
+
+  --card: #fbf9f3;
+  --card-foreground: #1a1714;
+
+  --popover: #fbf9f3;
+  --popover-foreground: #1a1714;
+
+  --primary: #1a1714;
+  --primary-foreground: #f5f2ea;
+
+  --secondary: #e8e1d3;
+  --secondary-foreground: #1a1714;
+
+  --muted: #ece6da;
+  --muted-foreground: #6f675b;
+
+  --accent: #b3541e;
+  --accent-foreground: #fff8ef;
+
+  --brass: #b08d57;
+
+  --destructive: #b42318;
+
+  --border: #ddd5c5;
+  --input: #ddd5c5;
+  --ring: #b3541e;
+}
+
+.dark {
+  --background: #14110e;
+  --foreground: #f1ece2;
+
+  --card: #1c1815;
+  --card-foreground: #f1ece2;
+
+  --popover: #1c1815;
+  --popover-foreground: #f1ece2;
+
+  --primary: #f1ece2;
+  --primary-foreground: #14110e;
+
+  --secondary: #2a241e;
+  --secondary-foreground: #f1ece2;
+
+  --muted: #2a241e;
+  --muted-foreground: #a59b8a;
+
+  --accent: #cf6a30;
+  --accent-foreground: #14110e;
+
+  --brass: #c8a36a;
+
+  --destructive: #e5564a;
+
+  --border: #322b23;
+  --input: #322b23;
+  --ring: #cf6a30;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-brass: var(--brass);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "ss01", "cv01";
+  }
+
+  /* Lenis: yumuşak kaydırma sırasında native scroll'u devre dışı bırak */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Hero slow-pan (Ken Burns) — JS olmadan da nazik bir hareket */
+  @keyframes slow-pan {
+    0% {
+      transform: scale(1.08) translate3d(0, 0, 0);
+    }
+    100% {
+      transform: scale(1.18) translate3d(-1.5%, -1.5%, 0);
+    }
+  }
+
+  .animate-slow-pan {
+    animation: slow-pan 24s ease-in-out infinite alternate;
+  }
+
+  /* Split-type satır maskesi için */
+  .line-mask,
+  .split-line {
+    overflow: hidden;
+    display: block;
+  }
+
+  /* Split-type karakterleri — transform uygulanabilmesi için inline-block */
+  .char {
+    display: inline-block;
+    will-change: transform;
+    transform: translateY(110%);
+  }
+}
